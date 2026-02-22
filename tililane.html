@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حي تيليلان القصر</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap');
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Cairo',sans-serif;background:#f5f7fa;color:#1a1a2e;overflow-x:hidden;}
+
+  /* NAV */
+  nav{background:#fff;padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:70px;box-shadow:0 2px 15px rgba(0,0,0,.08);position:sticky;top:0;z-index:100;}
+  .logo{display:flex;align-items:center;gap:12px;}
+  .logo-icon{width:42px;height:42px;background:linear-gradient(135deg,#0057a8,#00b4d8);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;}
+  .logo-text h2{font-size:16px;font-weight:900;color:#0057a8;line-height:1.1;}
+  .logo-text span{font-size:11px;color:#666;}
+  .nav-links{display:flex;gap:28px;list-style:none;}
+  .nav-links a{text-decoration:none;color:#333;font-size:14px;font-weight:600;transition:.3s;padding:6px 0;border-bottom:2px solid transparent;}
+  .nav-links a:hover{color:#0057a8;border-bottom-color:#0057a8;}
+  .nav-btn{background:linear-gradient(135deg,#0057a8,#00b4d8);color:#fff;border:none;padding:10px 22px;border-radius:25px;font-family:'Cairo',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:.3s;}
+  .nav-btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,87,168,.3);}
+
+  /* HERO */
+  .hero{background:linear-gradient(135deg,#0057a8 0%,#003580 40%,#00b4d8 100%);min-height:88vh;display:flex;align-items:center;padding:0 5%;position:relative;overflow:hidden;}
+  .hero::before{content:'';position:absolute;top:-50%;right:-10%;width:600px;height:600px;background:rgba(255,255,255,.05);border-radius:50%;}
+  .hero::after{content:'';position:absolute;bottom:-30%;left:-5%;width:400px;height:400px;background:rgba(0,180,216,.15);border-radius:50%;}
+  .hero-content{max-width:580px;z-index:1;}
+  .hero-badge{display:inline-block;background:rgba(255,255,255,.15);color:#fff;padding:7px 18px;border-radius:20px;font-size:13px;margin-bottom:20px;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.2);}
+  .hero h1{font-size:52px;font-weight:900;color:#fff;line-height:1.15;margin-bottom:18px;}
+  .hero h1 span{color:#00e5ff;}
+  .hero p{font-size:17px;color:rgba(255,255,255,.85);line-height:1.8;margin-bottom:35px;}
+  .hero-btns{display:flex;gap:15px;flex-wrap:wrap;}
+  .btn-primary{background:#fff;color:#0057a8;padding:14px 32px;border-radius:30px;font-family:'Cairo',sans-serif;font-size:15px;font-weight:700;text-decoration:none;transition:.3s;border:none;cursor:pointer;}
+  .btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,.2);}
+  .btn-outline{background:transparent;color:#fff;padding:14px 32px;border-radius:30px;font-family:'Cairo',sans-serif;font-size:15px;font-weight:700;text-decoration:none;transition:.3s;border:2px solid rgba(255,255,255,.5);}
+  .btn-outline:hover{background:rgba(255,255,255,.1);border-color:#fff;}
+  .hero-visual{position:absolute;left:5%;top:50%;transform:translateY(-50%);z-index:1;}
+  .floating-card{background:rgba(255,255,255,.1);backdrop-filter:blur(15px);border:1px solid rgba(255,255,255,.2);border-radius:18px;padding:20px 25px;color:#fff;margin-bottom:15px;min-width:220px;animation:float 3s ease-in-out infinite;}
+  .floating-card:nth-child(2){animation-delay:1s;}
+  .floating-card:nth-child(3){animation-delay:2s;}
+  .floating-card .fc-icon{font-size:24px;margin-bottom:8px;}
+  .floating-card h4{font-size:14px;font-weight:700;}
+  .floating-card p{font-size:12px;opacity:.8;}
+  @keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+
+  /* STATS */
+  .stats{background:#fff;padding:50px 5%;}
+  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;max-width:900px;margin:0 auto;}
+  .stat-item{text-align:center;padding:25px;}
+  .stat-num{font-size:42px;font-weight:900;background:linear-gradient(135deg,#0057a8,#00b4d8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1;}
+  .stat-label{font-size:13px;color:#666;margin-top:8px;font-weight:600;}
+
+  /* SECTION HEADER */
+  .section{padding:70px 5%;}
+  .section-header{text-align:center;margin-bottom:50px;}
+  .section-tag{display:inline-block;background:linear-gradient(135deg,#e8f4fd,#d0ebff);color:#0057a8;padding:6px 18px;border-radius:20px;font-size:13px;font-weight:700;margin-bottom:15px;}
+  .section-header h2{font-size:36px;font-weight:900;color:#1a1a2e;margin-bottom:12px;}
+  .section-header p{font-size:16px;color:#666;max-width:550px;margin:0 auto;line-height:1.8;}
+
+  /* PROJECTS */
+  .projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .project-card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.07);transition:.3s;cursor:pointer;}
+  .project-card:hover{transform:translateY(-8px);box-shadow:0 20px 50px rgba(0,0,0,.13);}
+  .card-header{padding:30px 25px 20px;display:flex;align-items:center;gap:15px;}
+  .card-icon{width:55px;height:55px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;}
+  .card-header h3{font-size:17px;font-weight:800;color:#1a1a2e;}
+  .card-body{padding:0 25px 25px;}
+  .card-body p{font-size:14px;color:#666;line-height:1.8;margin-bottom:15px;}
+  .card-status{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;padding:5px 14px;border-radius:20px;}
+  .status-urgent{background:#fff0f0;color:#e63946;}
+  .status-medium{background:#fff7e6;color:#f4a261;}
+  .status-planned{background:#e8f5e9;color:#2e7d32;}
+  .status-dot{width:7px;height:7px;border-radius:50%;background:currentColor;}
+  .card-progress{margin-top:15px;}
+  .progress-label{display:flex;justify-content:space-between;font-size:12px;color:#999;margin-bottom:6px;}
+  .progress-bar{height:5px;background:#eee;border-radius:5px;overflow:hidden;}
+  .progress-fill{height:100%;border-radius:5px;background:linear-gradient(90deg,#0057a8,#00b4d8);}
+
+  /* ABOUT */
+  .about-bg{background:linear-gradient(135deg,#f0f7ff,#e8f4fd);}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+  .about-placeholder{background:linear-gradient(135deg,#0057a8,#00b4d8);height:380px;border-radius:24px;display:flex;align-items:center;justify-content:center;font-size:80px;}
+  .about-badge{position:absolute;bottom:20px;right:20px;background:#fff;border-radius:15px;padding:15px 20px;box-shadow:0 10px 30px rgba(0,0,0,.1);}
+  .about-badge h4{font-size:22px;font-weight:900;color:#0057a8;}
+  .about-badge p{font-size:12px;color:#666;}
+  .about-content h2{font-size:36px;font-weight:900;margin-bottom:18px;color:#1a1a2e;}
+  .about-content p{font-size:15px;color:#555;line-height:1.9;margin-bottom:25px;}
+  .about-features{display:grid;grid-template-columns:1fr 1fr;gap:15px;}
+  .feature-item{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:#333;}
+  .feature-icon{width:32px;height:32px;background:linear-gradient(135deg,#0057a8,#00b4d8);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+
+  /* DONATION AMOUNT BUTTONS */
+  .amt-btn{background:#f0f7ff;color:#0057a8;border:2px solid #d0e8ff;border-radius:12px;padding:12px 8px;font-family:'Cairo',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:.3s;}
+  .amt-btn:hover,.amt-btn.active{background:#0057a8;color:#fff;border-color:#0057a8;}
+
+  /* CTA / SUGGEST */
+  .cta-section{background:linear-gradient(135deg,#0057a8,#003580);padding:80px 5%;text-align:center;}
+  .cta-section h2{font-size:38px;font-weight:900;color:#fff;margin-bottom:15px;}
+  .cta-section > p{font-size:16px;color:rgba(255,255,255,.8);margin-bottom:35px;max-width:500px;margin-left:auto;margin-right:auto;}
+  .cta-form{background:rgba(255,255,255,.1);backdrop-filter:blur(15px);border-radius:20px;padding:35px;max-width:550px;margin:0 auto;border:1px solid rgba(255,255,255,.15);}
+  .form-group{margin-bottom:16px;text-align:right;}
+  .form-group label{display:block;color:rgba(255,255,255,.8);font-size:13px;margin-bottom:7px;font-weight:600;}
+  .form-group input,.form-group textarea,.form-group select{width:100%;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:12px 16px;color:#fff;font-family:'Cairo',sans-serif;font-size:14px;outline:none;transition:.3s;}
+  .form-group input::placeholder,.form-group textarea::placeholder{color:rgba(255,255,255,.5);}
+  .form-group input:focus,.form-group textarea:focus{border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.18);}
+  .form-group select option{color:#333;}
+  .form-group textarea{height:100px;resize:none;}
+  .submit-btn{width:100%;background:#fff;color:#0057a8;border:none;padding:14px;border-radius:12px;font-family:'Cairo',sans-serif;font-size:16px;font-weight:800;cursor:pointer;transition:.3s;margin-top:5px;}
+  .submit-btn:hover{transform:translateY(-2px);box-shadow:0 10px 25px rgba(0,0,0,.2);}
+
+  /* SUCCESS MESSAGE */
+  .success-msg{display:none;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:15px;padding:25px;margin-top:20px;color:#fff;text-align:center;}
+  .success-msg .success-icon{font-size:40px;margin-bottom:10px;}
+  .success-msg h4{font-size:18px;font-weight:800;margin-bottom:8px;}
+  .success-msg p{font-size:14px;opacity:.85;}
+
+  /* FOOTER */
+  footer{background:#0d1b2a;padding:40px 5%;text-align:center;color:rgba(255,255,255,.5);font-size:13px;line-height:2;}
+  footer span{color:#00b4d8;font-weight:700;}
+  .footer-links{display:flex;justify-content:center;gap:25px;margin-bottom:20px;flex-wrap:wrap;}
+  .footer-links a{color:rgba(255,255,255,.5);text-decoration:none;font-size:13px;transition:.3s;}
+  .footer-links a:hover{color:#00b4d8;}
+
+  @media(max-width:768px){
+    .hero h1{font-size:32px;}
+    .hero-visual{display:none;}
+    .projects-grid{grid-template-columns:1fr;}
+    .about-grid{grid-template-columns:1fr;}
+    .stats-grid{grid-template-columns:repeat(2,1fr);}
+    .nav-links{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    <div class="logo-icon">🏘️</div>
+    <div class="logo-text">
+      <h2>تيليلان القصر</h2>
+      <span>حي المستقبل</span>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">عن الحي</a></li>
+    <li><a href="#projects">المشاريع</a></li>
+    <li><a href="#donate">تبرع</a></li>
+    <li><a href="#suggest">اقتراح</a></li>
+  </ul>
+  <button class="nav-btn" onclick="document.getElementById('suggest').scrollIntoView({behavior:'smooth'})">شارك في التنمية</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">🇩🇿 الجزائر — حي تيليلان القصر</div>
+    <h1>نبني <span>مستقبل</span><br>حيّنا معاً</h1>
+    <p>منصة مجتمعية تجمع سكان حي تيليلان القصر لرصد الاحتياجات، عرض المشاريع التنموية، والمطالبة بحياة أفضل لجميع السكان.</p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-primary">استعرض المشاريع</a>
+      <a href="#suggest" class="btn-outline">أضف اقتراحًا</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="floating-card">
+      <div class="fc-icon">🏟️</div>
+      <h4>ملعب كرة القدم</h4>
+      <p>مشروع تحت المطالبة</p>
+    </div>
+    <div class="floating-card">
+      <div class="fc-icon">🚌</div>
+      <h4>النقل المدرسي</h4>
+      <p>ضرورة ملحّة</p>
+    </div>
+    <div class="floating-card">
+      <div class="fc-icon">🏥</div>
+      <h4>العيادة الطبية</h4>
+      <p>تحتاج إلى تهيئة عاجلة</p>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats" id="stats">
+  <div class="stats-grid">
+    <div class="stat-item">
+      <div class="stat-num">6</div>
+      <div class="stat-label">مشاريع تنموية مطلوبة</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">+500</div>
+      <div class="stat-label">ساكن يستفيد</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">3</div>
+      <div class="stat-label">مشاريع ذات أولوية قصوى</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">1</div>
+      <div class="stat-label">حي يستحق الأفضل</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section about-bg" id="about">
+  <div class="about-grid">
+    <div style="position:relative;">
+      <div class="about-placeholder">🏘️</div>
+      <div class="about-badge">
+        <h4>تيليلان</h4>
+        <p>القصر، الجزائر</p>
+      </div>
+    </div>
+    <div class="about-content">
+      <div class="section-tag">عن الحي</div>
+      <h2>حي تيليلان القصر<br>تاريخ وطموح</h2>
+      <p>حي تيليلان القصر حي جزائري يزخر بالحيوية والتضامن الاجتماعي، غير أنه يعاني من نقص في البنية التحتية والخدمات الأساسية التي يستحقها السكان. هذا الموقع هو صوت الحي ومطلبه.</p>
+      <div class="about-features">
+        <div class="feature-item"><div class="feature-icon">🛤️</div> إصلاح الطرق</div>
+        <div class="feature-item"><div class="feature-icon">🏥</div> رعاية صحية</div>
+        <div class="feature-item"><div class="feature-icon">🚌</div> نقل منظم</div>
+        <div class="feature-item"><div class="feature-icon">🎡</div> ترفيه للأطفال</div>
+        <div class="feature-item"><div class="feature-icon">🏟️</div> ملعب رياضي</div>
+        <div class="feature-item"><div class="feature-icon">🚰</div> صرف صحي</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="section" id="projects">
+  <div class="section-header">
+    <div class="section-tag">المشاريع والمطالب</div>
+    <h2>أولويات التنمية</h2>
+    <p>هذه أبرز المشاريع التي يحتاجها حي تيليلان القصر لتحسين جودة حياة سكانه</p>
+  </div>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="card-header">
+        <div class="card-icon" style="background:#fff0e6;">🏟️</div>
+        <div><h3>إنشاء ملعب كرة القدم</h3></div>
+      </div>
+      <div class="card-body">
+        <p>يحتاج شباب الحي إلى فضاء رياضي آمن ومنظم لممارسة كرة القدم والنشاطات الرياضية بدلاً من الشوارع.</p>
+        <span class="card-status status-urgent"><span class="status-dot"></span>أولوية عاجلة</span>
+        <div class="card-progress">
+          <div class="progress-label"><span>مستوى الإلحاح</span><span>90%</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:90%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="card-header">
+        <div class="card-icon" style="background:#e8f5e9;">🏥</div>
+        <div><h3>تهيئة العيادة الطبية</h3></div>
+      </div>
+      <div class="card-body">
+        <p>العيادة الطبية في الحي تحتاج إلى تجهيز وتهيئة كاملة لتوفير رعاية صحية أساسية وقريبة من السكان.</p>
+        <span class="card-status status-urgent"><span class="status-dot"></span>أولوية عاجلة</span>
+        <div class="card-progress">
+          <div class="progress-label"><span>مستوى الإلحاح</span><span>95%</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:95%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="card-header">
+        <div class="card-icon" style="background:#e8f0ff;">🚌</div>
+        <div><h3>النقل المدرسي والحكومي</h3></div>
+      </div>
+      <div class="card-body">
+        <p>يعاني التلاميذ وموظفو الحي من غياب وسائل النقل المنتظم، مما يُصعّب التنقل اليومي للجميع.</p>
+        <span class="card-status status-urgent"><span class="status-dot"></span>أولوية عاجلة</span>
+        <div class="card-progress">
+          <div class="progress-label"><span>مستوى الإلحاح</span><span>88%</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:88%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="card-header">
+        <div class="card-icon" style="background:#fce4ec;">🎡</div>
+        <div><h3>مرافق الترفيه للأطفال</h3></div>
+      </div>
+      <div class="card-body">
+        <p>إنشاء حديقة أطفال وفضاءات ترفيهية آمنة تُتيح للأطفال اللعب والنمو في بيئة صحية ومحفّزة.</p>
+        <span class="card-status status-medium"><span class="status-dot"></span>أولوية متوسطة</span>
+        <div class="card-progress">
+          <div class="progress-label"><span>مستوى الإلحاح</span><span>75%</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:75%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="card-header">
+        <div class="card-icon" style="background:#f3e5f5;">🛤️</div>
+        <div><h3>إصلاح وتهيئة الطرق</h3></div>
+      </div>
+      <div class="card-body">
+        <p>الطرق الداخلية للحي في حاجة ماسّة إلى رصف وصيانة شاملة لضمان السلامة وتسهيل حركة المرور.</p>
+        <span class="card-status status-urgent"><span class="status-dot"></span>أولوية عاجلة</span>
+        <div class="card-progress">
+          <div class="progress-label"><span>مستوى الإلحاح</span><span>85%</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:85%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="card-header">
+        <div class="card-icon" style="background:#e0f7fa;">🚰</div>
+        <div><h3>حل مشاكل الصرف الصحي</h3></div>
+      </div>
+      <div class="card-body">
+        <p>شبكة الصرف الصحي تشكو من أعطال متكررة تؤثر على صحة السكان وتلوث المحيط. تدخل عاجل مطلوب.</p>
+        <span class="card-status status-urgent"><span class="status-dot"></span>أولوية عاجلة</span>
+        <div class="card-progress">
+          <div class="progress-label"><span>مستوى الإلحاح</span><span>92%</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:92%"></div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- DONATION -->
+<section class="section" id="donate" style="background:linear-gradient(135deg,#f0fff4,#e8f5e9);">
+  <div class="section-header">
+    <div class="section-tag">🕌 جمعية المسجد</div>
+    <h2>تبرّع لحيّك اليوم</h2>
+    <p>ادعم جمعية مسجد الحي تحت إشراف الأستاذ <strong>بن مداحي عكاشة</strong> وساهم في تنمية حي تيليلان القصر</p>
+  </div>
+  <div style="max-width:650px;margin:0 auto;">
+    <div style="background:#fff;border-radius:24px;box-shadow:0 8px 40px rgba(0,0,0,.1);overflow:hidden;">
+      <div style="background:linear-gradient(135deg,#1b5e20,#2e7d32,#43a047);padding:35px;text-align:center;color:#fff;">
+        <div style="font-size:60px;margin-bottom:10px;">🕌</div>
+        <h3 style="font-size:22px;font-weight:900;margin-bottom:6px;">جمعية مسجد تيليلان القصر</h3>
+        <p style="font-size:14px;opacity:.85;">تحت إشراف: <strong>بن مداحي عكاشة</strong></p>
+      </div>
+      <div style="padding:35px;">
+        <p style="font-size:15px;color:#555;line-height:1.9;margin-bottom:25px;text-align:center;">
+          تبرعاتكم تُساهم في تطوير خدمات المسجد ودعم المشاريع التنموية للحي. كل مساهمة مهما كانت صغيرة تُحدث فرقًا كبيرًا.
+        </p>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:25px;">
+          <button onclick="selectAmount(this,500)" class="amt-btn">500 دج</button>
+          <button onclick="selectAmount(this,1000)" class="amt-btn">1000 دج</button>
+          <button onclick="selectAmount(this,2000)" class="amt-btn">2000 دج</button>
+          <button onclick="selectAmount(this,5000)" class="amt-btn">5000 دج</button>
+          <button onclick="selectAmount(this,10000)" class="amt-btn">10000 دج</button>
+          <button onclick="selectAmount(this,'custom')" class="amt-btn">مبلغ آخر</button>
+        </div>
+        <div id="custom-input" style="display:none;margin-bottom:20px;">
+          <input id="custom-amount" type="number" placeholder="أدخل المبلغ بالدينار الجزائري" style="width:100%;padding:12px 16px;border:2px solid #2e7d32;border-radius:12px;font-family:'Cairo',sans-serif;font-size:14px;outline:none;color:#333;">
+        </div>
+        <div style="background:#f9f9f9;border-radius:14px;padding:18px;margin-bottom:22px;text-align:center;">
+          <p style="font-size:13px;color:#888;margin-bottom:5px;">المبلغ المختار للتبرع</p>
+          <p id="selected-amount" style="font-size:28px;font-weight:900;color:#2e7d32;">— دج</p>
+        </div>
+        <div id="donate-success" style="display:none;background:#e8f5e9;border-radius:14px;padding:20px;text-align:center;margin-bottom:16px;">
+          <div style="font-size:40px;margin-bottom:8px;">✅</div>
+          <h4 style="font-size:18px;font-weight:800;color:#2e7d32;margin-bottom:6px;">شكراً على تبرعك!</h4>
+          <p style="font-size:13px;color:#555;">سيتواصل معك مسؤول الجمعية قريباً لإتمام العملية.</p>
+        </div>
+        <button id="donate-btn" onclick="handleDonate()" style="width:100%;background:linear-gradient(135deg,#1b5e20,#43a047);color:#fff;border:none;padding:16px;border-radius:14px;font-family:'Cairo',sans-serif;font-size:17px;font-weight:800;cursor:pointer;transition:.3s;">
+          تبرّع الآن 💚
+        </button>
+        <p style="text-align:center;font-size:12px;color:#aaa;margin-top:14px;">جميع التبرعات تصل مباشرة إلى جمعية مسجد الحي</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUGGEST -->
+<section class="cta-section" id="suggest">
+  <h2>💡 أضف اقتراحك</h2>
+  <p>صوتك يُحدث الفرق! شارك برأيك واقتراحاتك لتطوير حي تيليلان القصر</p>
+  <div class="cta-form">
+    <div class="form-group">
+      <label>الاسم الكامل</label>
+      <input type="text" placeholder="أدخل اسمك الكامل" id="suggest-name">
+    </div>
+    <div class="form-group">
+      <label>رقم الهاتف (اختياري)</label>
+      <input type="tel" placeholder="05XXXXXXXX" id="suggest-phone">
+    </div>
+    <div class="form-group">
+      <label>نوع الاقتراح</label>
+      <select id="suggest-type">
+        <option value="">— اختر النوع —</option>
+        <option>مشروع بنية تحتية</option>
+        <option>خدمة صحية</option>
+        <option>تعليم ونقل</option>
+        <option>ترفيه ورياضة</option>
+        <option>بيئة ونظافة</option>
+        <option>أخرى</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>تفاصيل الاقتراح</label>
+      <textarea placeholder="اشرح اقتراحك بالتفصيل..." id="suggest-text"></textarea>
+    </div>
+    <div id="suggest-success" class="success-msg">
+      <div class="success-icon">🎉</div>
+      <h4>تم إرسال اقتراحك بنجاح!</h4>
+      <p>شكراً على مشاركتك في تطوير حي تيليلان القصر. سيتم مراجعة اقتراحك من قبل لجنة الحي.</p>
+    </div>
+    <button class="submit-btn" onclick="submitSuggestion()">إرسال الاقتراح ✉️</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-links">
+    <a href="#about">عن الحي</a>
+    <a href="#projects">المشاريع</a>
+    <a href="#donate">تبرع</a>
+    <a href="#suggest">اقتراح</a>
+  </div>
+  <p>© 2025 <span>حي تيليلان القصر</span> — القصر، الجزائر 🇩🇿</p>
+  <p style="margin-top:8px;">منصة مجتمعية لخدمة السكان وتطوير الحي</p>
+</footer>
+
+<script>
+  let selectedAmt = null;
+
+  function selectAmount(btn, val) {
+    document.querySelectorAll('.amt-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const customInput = document.getElementById('custom-input');
+    if (val === 'custom') {
+      customInput.style.display = 'block';
+      selectedAmt = 'custom';
+      document.getElementById('selected-amount').textContent = '— دج';
+      document.getElementById('custom-amount').addEventListener('input', function() {
+        const v = this.value;
+        document.getElementById('selected-amount').textContent = v ? (parseInt(v).toLocaleString('ar-DZ') + ' دج') : '— دج';
+        selectedAmt = v;
+      });
+    } else {
+      customInput.style.display = 'none';
+      selectedAmt = val;
+      document.getElementById('selected-amount').textContent = val.toLocaleString('ar-DZ') + ' دج';
+    }
+  }
+
+  function handleDonate() {
+    if (!selectedAmt || selectedAmt === 'custom') {
+      const custom = document.getElementById('custom-amount').value;
+      if (!custom || custom <= 0) {
+        alert('الرجاء اختيار مبلغ التبرع أولاً');
+        return;
+      }
+    }
+    document.getElementById('donate-success').style.display = 'block';
+    document.getElementById('donate-btn').style.display = 'none';
+    document.getElementById('donate-success').scrollIntoView({behavior:'smooth', block:'center'});
+  }
+
+  function submitSuggestion() {
+    const name = document.getElementById('suggest-name').value.trim();
+    const type = document.getElementById('suggest-type').value;
+    const text = document.getElementById('suggest-text').value.trim();
+
+    if (!name || !type || !text) {
+      alert('الرجاء ملء جميع الحقول المطلوبة');
+      return;
+    }
+
+    const successEl = document.getElementById('suggest-success');
+    successEl.style.display = 'block';
+    successEl.scrollIntoView({behavior:'smooth', block:'center'});
+
+    // Reset form
+    document.getElementById('suggest-name').value = '';
+    document.getElementById('suggest-phone').value = '';
+    document.getElementById('suggest-type').value = '';
+    document.getElementById('suggest-text').value = '';
+
+    setTimeout(() => { successEl.style.display = 'none'; }, 6000);
+  }
+
+  // Smooth scroll for nav links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) target.scrollIntoView({behavior:'smooth'});
+    });
+  });
+</script>
+</body>
+</html>
